@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Car Damage Reports Frontend
 
-## Getting Started
+Production-style Next.js + TypeScript frontend for a take-home assessment.  
+It demonstrates feature-flag-driven UI rendering and feature-gated actions against a Laravel backend.
 
-First, run the development server:
+## Tech
+
+- Next.js App Router
+- TypeScript
+- CSS Modules
+- Small typed API client (`src/lib/api`)
+- Feature flags context + hook (`src/components/feature-flags`, `src/hooks`)
+
+## Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create env file:
+
+```bash
+cp .env.example .env.local
+```
+
+3. Update backend URL / context values if needed:
+- `API_BASE_URL`
+- `NEXT_PUBLIC_API_BASE_URL`
+- `NEXT_PUBLIC_FEATURE_FLAGS_USER_ID`
+- `NEXT_PUBLIC_FEATURE_FLAGS_ENVIRONMENT`
+
+4. Run:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000/reports](http://localhost:3000/reports).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What Is Demonstrated
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Conditional components** (feature flag visibility):
+  - `DamagePhotosSection` -> `show_damage_photos_section`
+  - `RepairEstimatePanel` -> `show_repair_estimate_panel`
+  - `ReportHistoryTimeline` -> `show_report_history_timeline`
+- **Conditional features** (action gating):
+  - Edit report -> `allow_report_editing`
+  - Upload photo -> `allow_photo_upload`
+- **V1/V2 form rollout**:
+  - New report form switches by `enable_damage_report_v2_form`
+- **Stale flag protection**:
+  - If backend returns `403 FEATURE_DISABLED` during edit/photo upload:
+    - show user-facing alert
+    - refetch flags
+    - avoid silent failure

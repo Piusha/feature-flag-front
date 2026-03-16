@@ -1,0 +1,136 @@
+.page {
+  display: grid;
+  gap: 1rem;
+}
+
+.header {
+  display: grid;
+  gap: 0.45rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.primaryLink {
+  color: #1d4ed8;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.inlineError {
+  color: #991b1b;
+  font-size: 0.9rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 1rem;
+  display: grid;
+  gap: 0.55rem;
+  background: #ffffff;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status {
+  text-transform: capitalize;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.8rem;
+  background: #f8fafc;
+}
+
+.cardActions a {
+  color: #1d4ed8;
+}
+
+.section {
+  display: grid;
+  gap: 0.6rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form {
+  display: grid;
+  gap: 0.75rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.form label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.92rem;
+}
+
+.form input,
+.form textarea,
+.form select {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 0.55rem 0.65rem;
+  font: inherit;
+}
+
+.form button {
+  border: 1px solid #1d4ed8;
+  background: #1d4ed8;
+  color: white;
+  border-radius: 6px;
+  padding: 0.65rem 0.95rem;
+  width: fit-content;
+}
+
+.form button:disabled {
+  opacity: 0.55;
+}
+
+.emptyText {
+  color: #6b7280;
+}
+
+.mutedText {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.timeline {
+  display: grid;
+  gap: 0.75rem;
+  margin-left: 1rem;
+}
+
+.uploadLabel {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.photoList {
+  display: grid;
+  gap: 0.35rem;
+  margin-left: 1rem;
+}
